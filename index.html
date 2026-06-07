@@ -1,0 +1,27 @@
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD-d4bQZ930EScn43_3UVGJcNJjOj5sxHY",
+  authDomain: "ipddos-24715.firebaseapp.com",
+  projectId: "ipddos-24715"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+async function saveVisitor() {
+  const response = await fetch("https://api.ipify.org?format=json");
+  const data = await response.json();
+
+  await addDoc(collection(db, "visitors"), {
+    ip: data.ip,
+    time: new Date().toISOString()
+  });
+
+  console.log("Zapisano");
+}
+
+saveVisitor();
+</script>
